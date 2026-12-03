@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khung Hình Việt — Tuyển Tập & Ký Ức Điện Ảnh Việt Nam</title>
+
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Be Vietnam Pro (Clean Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#F4F3EF',       /* Nền chính kem ngà / xám ấm thanh nhã */
+                        stoneCard: '#EAE8E1',   /* Nền thẻ / khu vực phụ trầm ấm */
+                        ink: '#1E2421',         /* Chữ chính xanh đen trầm */
+                        slateMuted: '#5C645F',  /* Chữ phụ xám xanh dịu */
+                        moss: '#3E5649',        /* Điểm nhấn chính xanh rêu cổ điển */
+                        brass: '#A68A56',       /* Điểm nhấn phụ vàng đồng nhạt */
+                        lineWarm: '#DCD9CE'     /* Đường viền mảnh tinh tế */
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        cinema: '0.22em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F4F3EF;
+            color: #1E2421;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Hiệu ứng hiện dần nhẹ nhàng khi cuộn */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Thanh cuộn tinh tế */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F3EF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C9C5B8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3E5649;
+        }
+
+        /* Hiệu ứng gạch chân thanh lịch */
+        .cinema-link {
+            position: relative;
+        }
+        .cinema-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -3px;
+            left: 0;
+            background-color: #A68A56;
+            transition: width 0.35s ease;
+        }
+        .cinema-link:hover::after {
+            width: 100%;
+        }
+
+        /* Khung tỉ lệ điện ảnh 2.39:1 tinh tế */
+        .film-grain {
+            background-image: radial-gradient(rgba(30, 36, 33, 0.03) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="film-grain selection:bg-moss/20 selection:text-ink">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 bg-ivory/90 backdrop-blur-md border-b border-lineWarm/80">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3.5 group">
+                <span class="w-9 h-9 rounded-full border border-moss/60 flex items-center justify-center text-moss font-serif italic text-lg group-hover:bg-moss group-hover:text-ivory transition-colors duration-300">
+                    K
+                </span>
+                <div>
+                    <span class="font-serif text-2xl sm:text-[26px] font-semibold tracking-wide text-ink block leading-none">
+                        Khung Hình Việt
+                    </span>
+                    <span class="text-[10px] uppercase tracking-cinema text-slateMuted block mt-1">
+                        Lưu Trữ & Thi Pháp Điện Ảnh
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-10 text-sm font-normal text-ink/85">
+                <a href="#tuyen-tap" class="cinema-link hover:text-moss transition-colors">Tuyển tập phim</a>
+                <a href="#goc-dao-dien" class="cinema-link hover:text-moss transition-colors">Góc đạo diễn</a>
+                <a href="#trich-dan" class="cinema-link hover:text-moss transition-colors">Lời thoại & Ký ức</a>
+            </nav>
+
+            <!-- Watchlist Trigger & Mobile Menu -->
+            <div class="flex items-center gap-3">
+                <button onclick="openWatchlistDrawer()" class="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full border border-moss/35 bg-stoneCard/70 hover:bg-moss hover:text-ivory hover:border-moss transition-all duration-300 text-xs uppercase tracking-widest text-ink">
+                    <svg class="w-4 h-4 text-brass" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                    </svg>
+                    <span class="hidden sm:inline">Danh sách xem</span>
+                    <span id="watchlist-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-moss text-ivory text-[11px] font-medium">
+                        0
+                    </span>
+                </button>
+
+                <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-xl text-ink hover:bg-stoneCard transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h10"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ivory border-b border-lineWarm px-6 py-6 space-y-4">
+            <a href="#tuyen-tap" class="block font-serif text-xl text-ink hover:text-moss">Tuyển tập phim</a>
+            <a href="#goc-dao-dien" class="block font-serif text-xl text-ink hover:text-moss">Góc đạo diễn</a>
+            <a href="#trich-dan" class="block font-serif text-xl text-ink hover:text-moss">Lời thoại & Ký ức</a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-6 sm:px-10 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left Typography Content -->
+            <div class="lg:col-span-5 space-y-7 reveal active">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-stoneCard border border-lineWarm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brass"></span>
+                    <span class="text-xs uppercase tracking-widest text-slateMuted font-medium">Lưu trữ Nghệ thuật Thứ bảy</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-[60px] font-medium leading-[1.12] text-ink">
+                    Ánh sáng, ký ức <br>
+                    & những <span class="italic font-normal text-moss">thước phim</span> <br>
+                    chạm tới tâm hồn.
+                </h1>
+
+                <p class="text-slateMuted text-base sm:text-lg font-light leading-relaxed max-w-md">
+                    Từ giọt sương sớm đọng trên tàu lá đu đủ xanh giữa lòng Sài Gòn xưa đến tiếng đàn kìm da diết nơi gánh hát cải lương — điện ảnh Việt Nam kể chuyện bằng sự lặng lẽ đầy chất thơ.
+                </p>
+
+                <div class="pt-2 flex flex-wrap items-center gap-4">
+                    <a href="#tuyen-tap" class="px-7 py-3.5 rounded-full bg-moss text-ivory text-sm tracking-wide hover:bg-ink transition-colors duration-300 shadow-sm">
+                        Khám phá tuyển tập
+                    </a>
+                    <a href="#goc-dao-dien" class="px-6 py-3.5 rounded-full bg-transparent text-ink text-sm hover:text-moss transition-colors flex items-center gap-2">
+                        <span>Ngôn ngữ điện ảnh</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Minimal Film Archive Stats -->
+                <div class="pt-6 border-t border-lineWarm grid grid-cols-3 gap-4 max-w-sm">
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-semibold text-ink">35mm</p>
+                        <p class="text-xs text-slateMuted mt-0.5">Chất liệu hoài niệm</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-semibold text-ink">08</p>
+                        <p class="text-xs text-slateMuted mt-0.5">Tác phẩm tiêu biểu</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-semibold text-ink">1993–2023</p>
+                        <p class="text-xs text-slateMuted mt-0.5">Dòng chảy 3 thập kỷ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Editorial Cinema Frame -->
+            <div class="lg:col-span-7 reveal active">
+                <div class="relative rounded-3xl overflow-hidden bg-stoneCard shadow-lg aspect-[4/3] sm:aspect-[16/11] border border-lineWarm">
+                    <img 
+                        src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1600&q=85" 
+                        alt="Khung cảnh làng quê yên bình giàu chất thơ trong điện ảnh Việt" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/1200x800/EAE8E1/1E2421?text=Khung+H%C3%ACnh+%C4%90i%E1%BB%87n+%E1%BA%A2nh+Vi%E1%BB%87t';"
+                        class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-1000"
+                    >
+                    <!-- Film Frame Subtle Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent pointer-events-none"></div>
+
+                    <!-- Subtle Cinema Caption Badge -->
+                    <div class="absolute bottom-5 left-5 right-5 sm:right-auto bg-ivory/95 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-lineWarm max-w-sm">
+                        <div class="flex items-center justify-between gap-4">
+                            <p class="text-[11px] uppercase tracking-widest text-brass font-semibold">Thi pháp khung hình</p>
+                            <span class="text-[10px] font-mono text-slateMuted">24 FPS • VIỆT NAM</span>
+                        </div>
+                        <p class="font-serif text-lg font-semibold text-ink mt-0.5">Vẻ đẹp của sự tĩnh lặng & ánh sáng tự nhiên</p>
+                        <p class="text-xs text-slateMuted font-light mt-0.5">Nơi thiên nhiên và con người hòa làm một nhịp thở.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= OPENING QUOTE SECTION ================= -->
+    <section class="py-16 sm:py-24 bg-stoneCard/75 border-y border-lineWarm">
+        <div class="max-w-4xl mx-auto px-6 sm:px-10 text-center reveal">
+            <span class="text-brass font-serif text-4xl leading-none block mb-4">“</span>
+            <blockquote class="font-serif text-2xl sm:text-4xl italic font-normal text-ink leading-relaxed">
+                Điện ảnh Việt Nam đẹp nhất khi nó không cố gắng lên gân, mà để cho tiếng mưa rơi trên mái hiên, ánh đèn dầu hắt qua kẽ cửa và ánh mắt lặng im tự cất lên tiếng nói.
+            </blockquote>
+            <div class="mt-7 flex items-center justify-center gap-3">
+                <span class="w-8 h-[1px] bg-brass"></span>
+                <span class="text-xs uppercase tracking-cinema text-slateMuted">Tạp Chí Khung Hình Việt • Chuyên Đề Thi Pháp</span>
+                <span class="w-8 h-[1px] bg-brass"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CURATED FILMS SHOWCASE ================= -->
+    <section id="tuyen-tap" class="py-20 sm:py-28 px-6 sm:px-10 max-w-7xl mx-auto">
+        <!-- Section Header & Category Filter -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14 reveal">
+            <div class="max-w-xl">
+                <span class="text-xs uppercase tracking-cinema text-moss font-medium">Thư viện tác phẩm</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-medium text-ink mt-2 leading-tight">
+                    Tuyển tập những thước phim ở lại cùng năm tháng
+                </h2>
+                <p class="text-slateMuted text-sm sm:text-base font-light mt-3">
+                    Lựa chọn theo dòng chảy thể loại để khám phá câu chuyện hậu trường, ngôn ngữ hình ảnh và lưu lại tác phẩm cho buổi tối cuối tuần của bạn.
+                </p>
+            </div>
+
+            <!-- Filter Pills -->
+            <div id="filter-container" class="flex flex-wrap items-center gap-2.5">
+                <button data-category="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm transition-all duration-300 bg-moss text-ivory shadow-sm">
+                    Tất cả (08)
+                </button>
+                <button data-category="classic" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm transition-all duration-300 bg-stoneCard text-ink hover:bg-moss/15">
+                    Kinh điển & Nghệ thuật
+                </button>
+                <button data-category="contemporary" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm transition-all duration-300 bg-stoneCard text-ink hover:bg-moss/15">
+                    Đương đại
+                </button>
+                <button data-category="documentary" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm transition-all duration-300 bg-stoneCard text-ink hover:bg-moss/15">
+                    Tài liệu & Ký ức
+                </button>
+            </div>
+        </div>
+
+        <!-- Films Grid -->
+        <div id="films-grid" class="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12">
+            <!-- Film cards populated via JS -->
+        </div>
+    </section>
+
+    <!-- ================= DIRECTOR'S LENS & ARTISTIC PILLARS ================= -->
+    <section id="goc-dao-dien" class="py-20 sm:py-28 bg-stoneCard/70 border-t border-lineWarm">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs uppercase tracking-cinema text-brass font-medium">Góc nhìn đạo diễn</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-medium text-ink mt-2">
+                    Dấu ấn thẩm mỹ của điện ảnh Việt
+                </h2>
+                <p class="text-slateMuted text-sm sm:text-base font-light mt-3">
+                    Ba yếu tố làm nên bản sắc không thể trộn lẫn của các nhà làm phim Việt Nam trên bản đồ điện ảnh thế giới.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Pillar 1 -->
+                <div class="bg-ivory p-8 sm:p-10 rounded-3xl border border-lineWarm reveal hover:border-moss/50 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-stoneCard flex items-center justify-center text-moss mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-brass font-medium">01 • Cú máy dài</span>
+                    <h3 class="font-serif text-2xl font-semibold text-ink mt-2 mb-3">Nhịp điệu chiêm nghiệm</h3>
+                    <p class="text-slateMuted text-sm font-light leading-relaxed">
+                        Những cú máy dài (long take) thong thả theo chân nhân vật qua con đường làng mờ sương hay dòng sông miền Tây, để khán giả tự mình hít thở bầu không khí của câu chuyện.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-ivory p-8 sm:p-10 rounded-3xl border border-lineWarm reveal hover:border-moss/50 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-stoneCard flex items-center justify-center text-brass mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-brass font-medium">02 • Thanh âm bản địa</span>
+                    <h3 class="font-serif text-2xl font-semibold text-ink mt-2 mb-3">Âm thanh như một nhân vật</h3>
+                    <p class="text-slateMuted text-sm font-light leading-relaxed">
+                        Tiếng côn trùng đêm hè, tiếng gió lùa qua rừng thông Tây Nguyên, tiếng đàn bầu hay câu vọng cổ cải lương trở thành sợi dây dẫn dắt cảm xúc sâu thẳm.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-ivory p-8 sm:p-10 rounded-3xl border border-lineWarm reveal hover:border-moss/50 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-stoneCard flex items-center justify-center text-moss mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs uppercase tracking-widest text-brass font-medium">03 • Bảng màu hội họa</span>
+                    <h3 class="font-serif text-2xl font-semibold text-ink mt-2 mb-3">Sắc xanh rêu & ánh đèn dầu</h3>
+                    <p class="text-slateMuted text-sm font-light leading-relaxed">
+                        Sự tiết chế màu sắc đầy chủ ý — sắc xanh thẫm của cây lá nhiệt đới hòa cùng ánh sáng vàng ấm áp từ khung cửa gỗ tạo nên vẻ đẹp vừa gần gũi vừa siêu thực.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MEMORABLE QUOTES ARCHIVE ================= -->
+    <section id="trich-dan" class="py-20 sm:py-28 px-6 sm:px-10 max-w-7xl mx-auto">
+        <div class="bg-moss text-ivory rounded-[2rem] p-8 sm:p-14 lg:p-16 relative overflow-hidden reveal">
+            <!-- Decorative subtle circle -->
+            <div class="w-72 h-72 rounded-full border border-ivory/10 absolute -top-20 -right-20 pointer-events-none"></div>
+            <div class="w-48 h-48 rounded-full border border-brass/25 absolute -bottom-16 -left-16 pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-4xl mx-auto text-center space-y-8">
+                <span class="text-xs uppercase tracking-cinema text-brass font-medium">Lời thoại & Ký ức màn ảnh</span>
+
+                <div id="quote-display" class="min-h-[140px] flex flex-col justify-center transition-opacity duration-500">
+                    <blockquote id="active-quote-text" class="font-serif text-2xl sm:text-4xl italic font-normal leading-relaxed text-ivory">
+                        “Sống ở trên đời, người ta cần có một tấm lòng... Để làm gì em biết không? Để gió cuốn đi.”
+                    </blockquote>
+                    <p id="active-quote-source" class="text-xs sm:text-sm uppercase tracking-widest text-ivory/75 mt-5">
+                        — Nhớ Về Trịnh Công Sơn & Cảm Hứng Điện Ảnh Việt
+                    </p>
+                </div>
+
+                <!-- Quote Switcher Dots / Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button onclick="selectQuote(0)" class="quote-dot px-4 py-1.5 rounded-full text-xs border border-brass bg-brass text-ink font-medium transition-all">
+                        01 • Chiêm nghiệm
+                    </button>
+                    <button onclick="selectQuote(1)" class="quote-dot px-4 py-1.5 rounded-full text-xs border border-ivory/25 text-ivory/80 hover:border-brass transition-all">
+                        02 • Song Lang
+                    </button>
+                    <button onclick="selectQuote(2)" class="quote-dot px-4 py-1.5 rounded-full text-xs border border-ivory/25 text-ivory/80 hover:border-brass transition-all">
+                        03 • Hoa Vàng Cỏ Xanh
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-stoneCard/85 border-t border-lineWarm pt-16 pb-12 px-6 sm:px-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-lineWarm">
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full border border-moss/60 flex items-center justify-center text-moss font-serif italic text-lg">K</span>
+                        <span class="font-serif text-2xl font-semibold text-ink">Khung Hình Việt</span>
+                    </div>
+                    <p class="text-slateMuted text-sm font-light leading-relaxed max-w-sm">
+                        Không gian lưu giữ, thưởng thức và trò chuyện về những tác phẩm điện ảnh mang đậm hồn cốt Việt Nam qua từng thời kỳ.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="text-xs uppercase tracking-widest text-ink font-medium">Chuyên mục</h4>
+                    <ul class="space-y-2 text-sm text-slateMuted font-light">
+                        <li><a href="#tuyen-tap" class="hover:text-moss transition-colors">Tuyển tập phim Việt</a></li>
+                        <li><a href="#goc-dao-dien" class="hover:text-moss transition-colors">Góc nhìn đạo diễn</a></li>
+                        <li><a href="#trich-dan" class="hover:text-moss transition-colors">Lời thoại & Ký ức</a></li>
+                        <li><button onclick="openWatchlistDrawer()" class="hover:text-moss transition-colors">Danh sách xem của bạn</button></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="text-xs uppercase tracking-widest text-ink font-medium">Thư mời chiếu phim cuối tuần</h4>
+                    <p class="text-xs text-slateMuted font-light">Nhận gợi ý một bộ phim Việt Nam đáng xem cùng bài bình luận nhỏ vào mỗi tối thứ Sáu.</p>
+                    <form onsubmit="handleSubscribe(event)" class="flex items-center gap-2 pt-1">
+                        <input type="email" id="newsletter-email" required placeholder="Email của bạn..." class="w-full px-4 py-2.5 rounded-full bg-ivory border border-lineWarm text-sm text-ink placeholder:text-slateMuted/60 focus:outline-none focus:border-moss">
+                        <button type="submit" class="px-5 py-2.5 rounded-full bg-moss text-ivory text-xs uppercase tracking-wider hover:bg-ink transition-colors shrink-0">
+                            Đăng ký
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateMuted font-light">
+                <p>© 2026 Khung Hình Việt. Tôn vinh nghệ thuật điện ảnh Việt Nam.</p>
+                <p class="font-serif italic text-sm text-ink/80">“Mỗi khung hình là một mảnh ký ức quê hương”</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= FILM DETAIL MODAL ================= -->
+    <div id="film-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+        <!-- Backdrop -->
+        <div onclick="closeFilmModal()" class="fixed inset-0 bg-ink/60 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Modal Content Container -->
+        <div class="relative bg-ivory w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl border border-lineWarm z-10">
+            <!-- Close Button -->
+            <button onclick="closeFilmModal()" aria-label="Đóng chi tiết phim" class="sticky top-4 float-right mr-4 mt-4 z-20 w-10 h-10 rounded-full bg-ivory/95 backdrop-blur border border-lineWarm flex items-center justify-center text-ink hover:bg-moss hover:text-ivory transition-colors shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Dynamic Modal Body -->
+            <div id="film-modal-body" class="clear-both">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= WATCHLIST DRAWER / MODAL ================= -->
+    <div id="watchlist-modal" class="fixed inset-0 z-50 hidden justify-end">
+        <!-- Backdrop -->
+        <div onclick="closeWatchlistDrawer()" class="fixed inset-0 bg-ink/50 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Drawer Panel -->
+        <div class="relative bg-ivory w-full max-w-md h-full overflow-y-auto shadow-2xl border-l border-lineWarm z-10 p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-lineWarm">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-widest text-brass font-semibold">Sổ tay điện ảnh</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink mt-0.5">Danh sách xem</h3>
+                    </div>
+                    <button onclick="closeWatchlistDrawer()" aria-label="Đóng danh sách" class="w-9 h-9 rounded-full border border-lineWarm flex items-center justify-center text-ink hover:bg-stoneCard transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Saved Films Container -->
+                <div id="watchlist-items" class="py-6 space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-lineWarm text-center">
+                <p class="text-xs text-slateMuted font-light mb-4">
+                    Dành một buổi tối tĩnh lặng, tắt bớt ánh đèn và thưởng thức trọn vẹn từng thước phim.
+                </p>
+                <button onclick="closeWatchlistDrawer()" class="w-full py-3 rounded-full bg-moss text-ivory text-xs uppercase tracking-widest hover:bg-ink transition-colors">
+                    Tiếp tục khám phá
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CUSTOM TOAST NOTIFICATION ================= -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-500 pointer-events-none">
+        <div class="bg-ink text-ivory px-6 py-3.5 rounded-2xl shadow-lg border border-brass/40 flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-brass"></span>
+            <p id="toast-message" class="text-sm font-light"></p>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // Tuyển tập các tác phẩm điện ảnh Việt Nam kinh điển và đương đại
+        const films = [
+            {
+                id: 'mui-du-du-xanh',
+                title: 'Mùi Đu Đủ Xanh',
+                englishTitle: 'The Scent of Green Papaya',
+                year: '1993',
+                director: 'Trần Anh Hùng',
+                category: 'classic',
+                categoryLabel: 'Kinh điển & Nghệ thuật',
+                setting: 'Sài Gòn những năm 1950 – 1960',
+                image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Câu chuyện dịu dàng theo chân cô bé Mùi từ vùng quê lên thành thị ở đợ, nơi vẻ đẹp tinh khôi nảy nở giữa từng giọt nhựa đu đủ trắng ngần.',
+                synopsis: 'Bộ phim xoay quanh cuộc đời của Mùi — một cô gái nhỏ hiền lành, giàu lòng trắc ẩn đến làm người ở cho một gia đình trung lưu tại Sài Gòn xưa. Qua đôi mắt trong trẻo của Mùi, những công việc bếp núc thường nhật, tiếng dế kêu đêm hè hay khoảnh khắc bổ đôi trái đu đủ xanh đều trở thành một bản giao hưởng thị giác đầy chất thơ.',
+                artisticHighlight: 'Đề cử Giải Oscar cho Phim nói tiếng nước ngoài hay nhất (1994) và giành giải Caméra d’Or tại Liên hoan phim Cannes 1993. Toàn bộ bối cảnh Sài Gòn xưa được tái hiện tinh xảo trong phim trường với bảng màu xanh lục bảo trầm mặc.',
+                quote: '“Vẻ đẹp nằm ở sự tĩnh lặng của từng cử chỉ nhỏ bé nhất trong đời sống hằng ngày.”'
+            },
+            {
+                id: 'song-lang',
+                title: 'Song Lang',
+                englishTitle: 'Song Lang',
+                year: '2018',
+                director: 'Leon Lê',
+                category: 'contemporary',
+                categoryLabel: 'Đương đại',
+                setting: 'Sài Gòn thập niên 1980',
+                image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Cuộc gặp gỡ định mệnh giữa một gã đòi nợ thuê lầm lì và chàng kép chính gánh hát cải lương Thiên Lý giữa đêm Sài Gòn hoài niệm.',
+                synopsis: 'Giữa bối cảnh Sài Gòn những năm 1980 đầy biến động, Dũng "Thiên Lôi" — một tay đòi nợ lạnh lùng mang vết thương tâm hồn — tình cờ bước vào thế giới ánh đèn sân khấu của Linh Phụng, người nghệ sĩ trẻ hết lòng giữ lửa cho nghệ thuật cải lương. Chỉ qua một đêm trò chuyện ngắn ngủi, hai tâm hồn cô độc tìm thấy sự đồng điệu sâu sắc.',
+                artisticHighlight: 'Tên phim lấy cảm hứng từ chiếc nhạc cụ gõ giữ nhịp trong đờn ca tài tử và cải lương. Từng khung hình vuông vức tỉ lệ 4:3, ánh đèn vàng ấm của hậu trường rạp hát cùng những trích đoạn "Mỵ Châu – Trọng Thủy" tạo nên sức lay động mãnh liệt.',
+                quote: '“Cải lương là máu thịt, là hơi thở của người nghệ sĩ; dù rạp hát có thưa người, ánh đèn sân khấu vẫn không bao giờ tắt.”'
+            },
+            {
+                id: 'toi-thay-hoa-vang-tren-co-xanh',
+                title: 'Tôi Thấy Hoa Vàng Trên Cỏ Xanh',
+                englishTitle: 'Yellow Flowers on the Green Grass',
+                year: '2015',
+                director: 'Victor Vũ',
+                category: 'contemporary',
+                categoryLabel: 'Đương đại',
+                setting: 'Làng quê Phú Yên thập niên 1980',
+                image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Tấm vé đưa người xem trở về miền ký ức tuổi thơ trong trẻo với những cánh đồng cỏ xanh mướt, trò chơi dân gian và tình anh em cảm động.',
+                synopsis: 'Chuyển thể từ truyện dài cùng tên của nhà văn Nguyễn Nhật Ánh, bộ phim kể về tuổi thơ của hai anh em Thiều và Tường tại một vùng quê nghèo miền Trung. Giữa những rung động đầu đời, những hiểu lầm trẻ con và cơn lũ lụt khắc nghiệt, tình thương yêu mộc mạc của gia đình vẫn tỏa sáng ấm áp.',
+                artisticHighlight: 'Những đại cảnh thiên nhiên Phú Yên với triền cỏ xanh rì, gành đá và cánh diều no gió được ghi lại đầy trau chuốt, đánh thức ký ức tuổi thơ trong lòng hàng triệu khán giả.',
+                quote: '“Tuổi thơ giống như một cơn mưa rào, dù ướt lạnh vẫn khiến người ta muốn tắm mình thêm lần nữa.”'
+            },
+            {
+                id: 'chuyen-cua-pao',
+                title: 'Chuyện Của Pao',
+                englishTitle: 'Story of Pao',
+                year: '2006',
+                director: 'Ngô Quang Hải',
+                category: 'classic',
+                categoryLabel: 'Kinh điển & Nghệ thuật',
+                setting: 'Cao nguyên đá Đồng Văn, Hà Giang',
+                image: 'https://images.unsplash.com/photo-1570366583862-f91883984fde?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Hành trình đi tìm người mẹ nuôi mất tích của cô gái H’Mông tên Pao giữa núi rừng Hà Giang hùng vĩ và những bí mật gia đình lặng thầm.',
+                synopsis: 'Dựa trên truyện ngắn "Tiếng đàn môi sau bờ rào đá" của nhà văn Đỗ Bích Thủy, bộ phim theo chân Pao trong chuyến đi vượt qua những dãy núi đá tai mèo để tìm lại cội nguồn tình mẫu tử. Qua từng chặng đường, Pao dần thấu hiểu nỗi lòng của hai người mẹ và sự bao dung của người phụ nữ vùng cao.',
+                artisticHighlight: 'Giành giải Cánh diều vàng cho Phim truyện nhựa xuất sắc nhất. Hình ảnh ngôi nhà trình tường cổ kính, bờ rào đá xếp tay và tiếng đàn môi vang vọng giữa sương mù tạo nên dấu ấn khó phai.',
+                quote: '“Sau bờ rào đá lạnh lẽo ấy là cả một trái tim người phụ nữ luôn âm thầm chở che cho gia đình.”'
+            },
+            {
+                id: 'tro-tan-ruc-ro',
+                title: 'Tro Tàn Rực Rỡ',
+                englishTitle: 'Glorious Ashes',
+                year: '2022',
+                director: 'Bùi Thạc Chuyên',
+                category: 'contemporary',
+                categoryLabel: 'Đương đại',
+                setting: 'Xóm Thơm Rơm, Cà Mau',
+                image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Khúc ca trầm buồn và mãnh liệt về tình yêu, sự chịu đựng và khát khao được nhìn thấy của ba người phụ nữ vùng sông nước Cà Mau.',
+                synopsis: 'Lấy cảm hứng từ hai truyện ngắn "Tro tàn rực rỡ" và "Củi mục trôi về" của nhà văn Nguyễn Ngọc Tư, bộ phim đan cài số phận của Hậu, Nhàn và cô Loan. Ở nơi tận cùng đất nước, những người phụ nữ lặng lẽ giữ lửa yêu thương theo cách riêng đầy day dứt và bao dung.',
+                artisticHighlight: 'Bộ phim Việt Nam đầu tiên tranh giải chính thức tại Liên hoan phim Ba Châu Lục (Nantes) và giành giải Khinh khí cầu vàng (Montgolfière d’Or). Ánh lửa bập bùng trên mặt nước đêm tạo nên biểu tượng thị giác đầy ám ảnh.',
+                quote: '“Người ta đốt nhà chỉ để mong một lần chồng mình ngoái lại nhìn ánh lửa.”'
+            },
+            {
+                id: 'ben-trong-vo-ken-vang',
+                title: 'Bên Trong Vỏ Kén Vàng',
+                englishTitle: 'Inside the Yellow Cocoon Shell',
+                year: '2023',
+                director: 'Phạm Thiên Ân',
+                category: 'contemporary',
+                categoryLabel: 'Đương đại',
+                setting: 'Từ Sài Gòn đến cao nguyên Bảo Lộc',
+                image: 'https://images.unsplash.com/photo-1558383817-dd4e6c7b881f?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Chuyến hành trình đưa linh cữu người chị dâu và đứa cháu nhỏ trở về quê nhà Bảo Lộc mở ra cuộc đối thoại sâu thẳm về đức tin và lẽ sống.',
+                synopsis: 'Sau một biến cố bất ngờ tại Sài Gòn, Thiện nhận trách nhiệm đưa cháu trai năm tuổi tên Đạo về miền quê cao nguyên sương phủ để tìm người anh trai đã thất lạc nhiều năm. Chuyến đi xuyên qua những cung đường đèo mờ sương trở thành hành trình tìm lại chính mình của Thiện.',
+                artisticHighlight: 'Giành giải Caméra d’Or (Máy quay vàng) tại Liên hoan phim Cannes 2023. Tác phẩm gây ấn tượng mạnh với những cú máy dài bậc thầy, kết nối tự nhiên giữa thực tại và ký ức.',
+                quote: '“Khi lớp vỏ kén cũ khép lại, con người mới thực sự bắt đầu cuộc hành trình đi tìm ánh sáng bên trong mình.”'
+            },
+            {
+                id: 'canh-dong-bat-tan',
+                title: 'Cánh Đồng Bất Tận',
+                englishTitle: 'The Floating Lives',
+                year: '2010',
+                director: 'Nguyễn Phan Quang Bình',
+                category: 'classic',
+                categoryLabel: 'Kinh điển & Nghệ thuật',
+                setting: 'Miền Tây sông nước Cửu Long',
+                image: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Cuộc sống lênh đênh theo mùa nước nổi của gia đình ông Võ và hai đứa con Nương, Điền trên chiếc ghe chăn vịt chạy đồng.',
+                synopsis: 'Chuyển thể từ tác phẩm nổi tiếng của nhà văn Nguyễn Ngọc Tư, bộ phim khắc họa thân phận những con người rày đây mai đó trên những cánh đồng mênh mông nước bạc miền Tây. Giữa những tổn thương quá khứ, tình thương của Nương và Điền dành cho nhau trở thành điểm tựa nhân văn sâu sắc.',
+                artisticHighlight: 'Âm nhạc da diết của nhạc sĩ Quốc Trung kết hợp cùng khung cảnh sông nước mênh mông tạo nên bầu không khí bi tráng nhưng vẫn thấm đẫm tình người Nam Bộ.',
+                quote: '“Cánh đồng thì rộng mênh mông, mà lòng người đôi khi chỉ cần một bến đậu bình yên.”'
+            },
+            {
+                id: 'nhung-dua-tre-trong-suong',
+                title: 'Những Đứa Trẻ Trong Sương',
+                englishTitle: 'Children of the Mist',
+                year: '2021',
+                director: 'Hà Lệ Diễm',
+                category: 'documentary',
+                categoryLabel: 'Tài liệu & Ký ức',
+                setting: 'Bản làng người H’Mông tại Sa Pa',
+                image: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1400&q=85',
+                shortDesc: 'Góc nhìn chân thực, gần gũi và đầy trắc ẩn về ngưỡng cửa trưởng thành của cô bé Di người H’Mông giữa giao thoa truyền thống và hiện đại.',
+                synopsis: 'Trong suốt hơn ba năm sống cùng gia đình cô bé Di tại vùng núi cao Sa Pa, đạo diễn Hà Lệ Diễm đã ghi lại quá trình trưởng thành của một thiếu nữ hồn nhiên đứng trước những phong tục lâu đời và khát vọng được tiếp tục đến trường.',
+                artisticHighlight: 'Phim tài liệu Việt Nam đầu tiên lọt vào danh sách rút gọn (Shortlist) 15 phim tài liệu xuất sắc nhất tại Giải Oscar lần thứ 95 và giành giải Đạo diễn xuất sắc nhất tại IDFA.',
+                quote: '“Ở nơi sương mù giăng kín lối, ánh mắt của những đứa trẻ vẫn luôn hướng về phía chân trời rộng mở.”'
+            }
+        ];
+
+        // Dữ liệu trích dẫn cuối trang
+        const cinemaQuotes = [
+            {
+                text: '“Sống ở trên đời, người ta cần có một tấm lòng... Để làm gì em biết không? Để gió cuốn đi.”',
+                source: '— Cảm Hứng Âm Nhạc & Điện Ảnh Việt Nam'
+            },
+            {
+                text: '“Cải lương là máu thịt, là hơi thở của người nghệ sĩ; dù rạp hát có thưa người, ánh đèn sân khấu vẫn không bao giờ tắt.”',
+                source: '— Trích cảm hứng từ phim Song Lang (2018)'
+            },
+            {
+                text: '“Tuổi thơ giống như một cơn mưa rào, dù ướt lạnh vẫn khiến người ta muốn tắm mình thêm lần nữa.”',
+                source: '— Trích cảm hứng từ Tôi Thấy Hoa Vàng Trên Cỏ Xanh (2015)'
+            }
+        ];
+
+        // Trạng thái Danh sách xem (Watchlist)
+        let watchlist = ['mui-du-du-xanh', 'song-lang']; // Khởi tạo sẵn 2 phim kinh điển gợi ý
+
+        // Cập nhật số lượng trên Navbar
+        function updateWatchlistCount() {
+            const badge = document.getElementById('watchlist-count');
+            badge.textContent = watchlist.length;
+        }
+
+        // Kiểm tra phim đã lưu chưa
+        function isSaved(filmId) {
+            return watchlist.includes(filmId);
+        }
+
+        // Thêm / Xóa phim khỏi Watchlist
+        function toggleWatchlist(filmId, event) {
+            if (event) event.stopPropagation();
+
+            const film = films.find(f => f.id === filmId);
+            if (!film) return;
+
+            if (isSaved(filmId)) {
+                watchlist = watchlist.filter(id => id !== filmId);
+                showToast(`Đã gỡ "${film.title}" khỏi danh sách xem.`);
+            } else {
+                watchlist.push(filmId);
+                showToast(`Đã lưu "${film.title}" vào danh sách xem.`);
+            }
+
+            updateWatchlistCount();
+            renderFilms(currentFilter);
+            renderWatchlistItems();
+
+            // Cập nhật nút bên trong modal nếu đang mở
+            const modalSaveBtn = document.getElementById(`modal-save-btn-${filmId}`);
+            if (modalSaveBtn) {
+                modalSaveBtn.innerHTML = isSaved(filmId)
+                    ? '✓ Đã lưu trong danh sách xem'
+                    : '+ Lưu vào danh sách xem';
+                modalSaveBtn.className = isSaved(filmId)
+                    ? 'px-6 py-3 rounded-full bg-brass text-ink text-xs uppercase tracking-widest font-medium transition-colors'
+                    : 'px-6 py-3 rounded-full bg-moss text-ivory text-xs uppercase tracking-widest hover:bg-ink transition-colors';
+            }
+        }
+
+        // Render danh sách phim ra lưới
+        let currentFilter = 'all';
+        const filmsGrid = document.getElementById('films-grid');
+
+        function renderFilms(category = 'all') {
+            currentFilter = category;
+            filmsGrid.innerHTML = '';
+
+            const filteredFilms = category === 'all'
+                ? films
+                : films.filter(f => f.category === category);
+
+            filteredFilms.forEach((film, idx) => {
+                const saved = isSaved(film.id);
+                const card = document.createElement('article');
+                card.className = 'group bg-ivory rounded-3xl overflow-hidden border border-lineWarm hover:border-moss/60 transition-all duration-500 flex flex-col justify-between shadow-sm hover:shadow-md';
+                card.style.animationDelay = `${idx * 70}ms`;
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Cinema Frame Image -->
+                        <div class="relative overflow-hidden aspect-[16/10] bg-stoneCard cursor-pointer" onclick="openFilmModal('${film.id}')">
+                            <img 
+                                src="${film.image}" 
+                                alt="${film.title}" 
+                                loading="lazy"
+                                onerror="this.onerror=null; this.src='https://placehold.co/900x560/EAE8E1/1E2421?text=${encodeURIComponent(film.title)}';"
+                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent opacity-60"></div>
+
+                            <!-- Top Badges -->
+                            <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                                <span class="px-3.5 py-1.5 rounded-full bg-ivory/95 backdrop-blur-md text-[11px] uppercase tracking-widest text-ink font-medium border border-lineWarm">
+                                    ${film.categoryLabel}
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-ink/80 backdrop-blur-md text-xs font-serif italic text-ivory">
+                                    ${film.year}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card Text Content -->
+                        <div class="p-7 sm:p-9">
+                            <div class="flex items-center justify-between gap-2 text-xs text-brass font-medium uppercase tracking-wider mb-1.5">
+                                <span>Đạo diễn: ${film.director}</span>
+                                <span class="font-serif italic normal-case text-sm text-slateMuted">${film.englishTitle}</span>
+                            </div>
+
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink group-hover:text-moss transition-colors cursor-pointer" onclick="openFilmModal('${film.id}')">
+                                ${film.title}
+                            </h3>
+
+                            <p class="text-slateMuted text-sm font-light leading-relaxed mt-3 line-clamp-3">
+                                ${film.shortDesc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="px-7 sm:px-9 pb-7 pt-4 border-t border-lineWarm/80 flex items-center justify-between gap-3">
+                        <button onclick="toggleWatchlist('${film.id}', event)" class="inline-flex items-center gap-2 text-xs uppercase tracking-wider px-4 py-2 rounded-full border transition-colors ${saved ? 'border-brass bg-brass/15 text-ink font-medium' : 'border-lineWarm text-slateMuted hover:border-moss hover:text-moss'}">
+                            <span>${saved ? '✓ Đã lưu' : '+ Lưu phim'}</span>
+                        </button>
+
+                        <button onclick="openFilmModal('${film.id}')" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-medium text-ink hover:text-moss transition-colors py-2">
+                            <span>Đọc bình luận</span>
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                filmsGrid.appendChild(card);
+            });
+        }
+
+        // Xử lý bộ lọc thể loại
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-moss', 'text-ivory', 'shadow-sm');
+                    b.classList.add('bg-stoneCard', 'text-ink');
+                });
+                btn.classList.remove('bg-stoneCard', 'text-ink');
+                btn.classList.add('bg-moss', 'text-ivory', 'shadow-sm');
+
+                renderFilms(btn.getAttribute('data-category'));
+            });
+        });
+
+        // Mở Modal chi tiết phim
+        const filmModal = document.getElementById('film-modal');
+        const filmModalBody = document.getElementById('film-modal-body');
+
+        function openFilmModal(filmId) {
+            const film = films.find(f => f.id === filmId);
+            if (!film) return;
+
+            const saved = isSaved(film.id);
+
+            filmModalBody.innerHTML = `
+                <div class="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-stoneCard relative">
+                    <img 
+                        src="${film.image}" 
+                        alt="${film.title}" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/1200x500/EAE8E1/1E2421?text=${encodeURIComponent(film.title)}';"
+                        class="w-full h-full object-cover"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent"></div>
+                </div>
+
+                <div class="p-6 sm:p-12 space-y-8">
+                    <!-- Header -->
+                    <div class="border-b border-lineWarm pb-6">
+                        <div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-widest text-brass font-semibold">
+                            <span>${film.categoryLabel}</span>
+                            <span>•</span>
+                            <span>Năm phát hành: ${film.year}</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ink mt-2">${film.title}</h2>
+                        <p class="font-serif italic text-xl text-slateMuted mt-1">${film.englishTitle} — Đạo diễn ${film.director}</p>
+                    </div>
+
+                    <!-- Synopsis -->
+                    <div class="space-y-3">
+                        <h4 class="text-xs uppercase tracking-widest text-ink font-semibold">Câu chuyện & Cảm xúc</h4>
+                        <p class="text-ink/90 text-base font-light leading-relaxed">
+                            ${film.synopsis}
+                        </p>
+                    </div>
+
+                    <!-- Setting & Artistic Notes -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-stoneCard/80 p-6 sm:p-8 rounded-2xl border border-lineWarm">
+                        <div>
+                            <h5 class="text-xs uppercase tracking-widest text-moss font-semibold mb-2">Bối cảnh không gian</h5>
+                            <p class="text-sm text-ink font-light leading-relaxed">${film.setting}</p>
+                        </div>
+                        <div>
+                            <h5 class="text-xs uppercase tracking-widest text-brass font-semibold mb-2">Dấu ấn nghệ thuật</h5>
+                            <p class="text-sm text-ink font-light leading-relaxed">${film.artisticHighlight}</p>
+                        </div>
+                    </div>
+
+                    <!-- Film Quote -->
+                    <blockquote class="border-l-2 border-brass pl-5 py-1 font-serif italic text-xl sm:text-2xl text-ink/90">
+                        ${film.quote}
+                    </blockquote>
+
+                    <!-- Footer Actions -->
+                    <div class="pt-6 border-t border-lineWarm flex flex-wrap items-center justify-between gap-4">
+                        <button id="modal-save-btn-${film.id}" onclick="toggleWatchlist('${film.id}')" class="${saved ? 'px-6 py-3 rounded-full bg-brass text-ink text-xs uppercase tracking-widest font-medium transition-colors' : 'px-6 py-3 rounded-full bg-moss text-ivory text-xs uppercase tracking-widest hover:bg-ink transition-colors'}">
+                            ${saved ? '✓ Đã lưu trong danh sách xem' : '+ Lưu vào danh sách xem'}
+                        </button>
+                        <button onclick="closeFilmModal()" class="px-6 py-3 rounded-full border border-lineWarm text-xs uppercase tracking-widest text-slateMuted hover:text-ink transition-colors">
+                            Đóng bài viết
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            filmModal.classList.remove('hidden');
+            filmModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFilmModal() {
+            filmModal.classList.add('hidden');
+            filmModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Ngăn kéo Danh sách xem (Watchlist Drawer)
+        const watchlistModal = document.getElementById('watchlist-modal');
+        const watchlistItemsContainer = document.getElementById('watchlist-items');
+
+        function renderWatchlistItems() {
+            if (watchlist.length === 0) {
+                watchlistItemsContainer.innerHTML = `
+                    <div class="text-center py-12 px-4 bg-stoneCard/50 rounded-2xl border border-lineWarm">
+                        <p class="font-serif italic text-xl text-ink mb-2">Chưa có bộ phim nào được lưu</p>
+                        <p class="text-xs text-slateMuted font-light">Nhấn “+ Lưu phim” ở bất kỳ tác phẩm nào để tạo danh sách thưởng thức riêng cho bạn.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            watchlistItemsContainer.innerHTML = watchlist.map(id => {
+                const film = films.find(f => f.id === id);
+                if (!film) return '';
+                return `
+                    <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-stoneCard/70 border border-lineWarm hover:border-moss/40 transition-colors">
+                        <img 
+                            src="${film.image}" 
+                            alt="${film.title}" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/160x120/EAE8E1/1E2421?text=Film';"
+                            class="w-16 h-16 rounded-xl object-cover shrink-0 cursor-pointer"
+                            onclick="closeWatchlistDrawer(); openFilmModal('${film.id}')"
+                        >
+                        <div class="flex-1 min-w-0 cursor-pointer" onclick="closeWatchlistDrawer(); openFilmModal('${film.id}')">
+                            <p class="text-[11px] text-brass uppercase tracking-wider">${film.year} • ${film.director}</p>
+                            <h4 class="font-serif text-lg font-semibold text-ink truncate">${film.title}</h4>
+                        </div>
+                        <button onclick="toggleWatchlist('${film.id}')" aria-label="Xóa khỏi danh sách" class="p-2 text-slateMuted hover:text-ink transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openWatchlistDrawer() {
+            renderWatchlistItems();
+            watchlistModal.classList.remove('hidden');
+            watchlistModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeWatchlistDrawer() {
+            watchlistModal.classList.add('hidden');
+            watchlistModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Chuyển đổi trích dẫn cuối trang
+        function selectQuote(index) {
+            const quoteText = document.getElementById('active-quote-text');
+            const quoteSource = document.getElementById('active-quote-source');
+            const dots = document.querySelectorAll('.quote-dot');
+
+            quoteText.textContent = cinemaQuotes[index].text;
+            quoteSource.textContent = cinemaQuotes[index].source;
+
+            dots.forEach((dot, idx) => {
+                if (idx === index) {
+                    dot.className = 'quote-dot px-4 py-1.5 rounded-full text-xs border border-brass bg-brass text-ink font-medium transition-all';
+                } else {
+                    dot.className = 'quote-dot px-4 py-1.5 rounded-full text-xs border border-ivory/25 text-ivory/80 hover:border-brass transition-all';
+                }
+            });
+        }
+
+        // Đóng modal bằng phím ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeFilmModal();
+                closeWatchlistDrawer();
+            }
+        });
+
+        // Hệ thống thông báo Toast
+        let toastTimeout;
+        function showToast(message) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toastBox.classList.remove('translate-y-24', 'opacity-0');
+            toastBox.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.add('translate-y-24', 'opacity-0');
+                toastBox.classList.remove('translate-y-0', 'opacity-100');
+            }, 3500);
+        }
+
+        function handleSubscribe(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            if (emailInput.value.trim()) {
+                showToast('Cảm ơn bạn đã đăng ký thư mời chiếu phim cuối tuần!');
+                emailInput.value = '';
+            }
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Animation Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Khởi tạo giao diện ban đầu
+        updateWatchlistCount();
+        renderFilms('all');
+    </script>
+</body>
+</html>
